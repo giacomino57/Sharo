@@ -87,7 +87,22 @@ class CDDCode(Base):
     books: Mapped[list["Book"]] = relationship(back_populates="cdd_code")
 
 
-class Book(Base):
+class Opera(Base):
+    __abstract__ = True
+
+    id: Mapped[int] = mapped_column("Id", Integer, primary_key=True)
+    title: Mapped[str] = mapped_column("Titolo", Text, nullable=False)
+    publication_year: Mapped[int | None] = mapped_column("AnnoPubblicazione", Integer)
+    language: Mapped[str | None] = mapped_column("Lingua", Text)
+    date_added: Mapped[datetime] = mapped_column(
+        "DataInserimento",
+        DateTime,
+        nullable=False,
+        server_default=text("CURRENT_TIMESTAMP"),
+    )
+
+
+class Book(Opera):
     __tablename__ = "Libri"
     __table_args__ = (
         Index("ix_Libri_Titolo", "Titolo"),
@@ -97,18 +112,13 @@ class Book(Base):
         Index("IX_Libri_CodificaCDD_Id", "CodificaCDD_Id"),
     )
 
-    id: Mapped[int] = mapped_column("Id", Integer, primary_key=True)
-    title: Mapped[str] = mapped_column("Titolo", Text, nullable=False)
     isbn: Mapped[str | None] = mapped_column("ISBN", Text, unique=True)
-    publication_year: Mapped[int] = mapped_column("AnnoPubblicazione", Integer, nullable=False)
-    page_count: Mapped[int] = mapped_column("NumeroPagine", Integer, nullable=False)
-    language: Mapped[str | None] = mapped_column("Lingua", Text)
-    date_added: Mapped[datetime] = mapped_column(
-        "DataInserimento",
-        DateTime,
+    publication_year: Mapped[int] = mapped_column(
+        "AnnoPubblicazione",
+        Integer,
         nullable=False,
-        server_default=text("CURRENT_TIMESTAMP"),
     )
+    page_count: Mapped[int] = mapped_column("NumeroPagine", Integer, nullable=False)
     publisher_id: Mapped[int] = mapped_column(
         "Editore_Id",
         ForeignKey("Editori.Id", ondelete="RESTRICT"),
@@ -137,18 +147,8 @@ class Book(Base):
     )
 
 
-class Magazine(Base):
+class Magazine(Opera):
     __tablename__ = "Riviste"
 
-    id: Mapped[int] = mapped_column("Id", Integer, primary_key=True)
-    title: Mapped[str] = mapped_column("Titolo", Text, nullable=False)
     issn: Mapped[str | None] = mapped_column("ISSN", Text)
     issue_number: Mapped[str | None] = mapped_column("NumeroFascicolo", Text)
-    publication_year: Mapped[int | None] = mapped_column("AnnoPubblicazione", Integer)
-    language: Mapped[str | None] = mapped_column("Lingua", Text)
-    date_added: Mapped[datetime] = mapped_column(
-        "DataInserimento",
-        DateTime,
-        nullable=False,
-        server_default=text("CURRENT_TIMESTAMP"),
-    )

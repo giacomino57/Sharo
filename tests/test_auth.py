@@ -4,13 +4,37 @@ import re
 import bcrypt
 import httpx
 import pytest
-from sqlalchemy import select
+from sqlalchemy import inspect, select
 
 from sharobooks.config import load_settings
 from sharobooks.database import create_database_engine, create_session_factory
 from sharobooks.main import create_app
-from sharobooks.models import Author, Base, Book, Genre, Publisher, User
+from sharobooks.models import Author, Base, Book, Genre, Magazine, Opera, Publisher, User
 from sharobooks.security import hash_password, verify_password
+
+
+def test_books_and_magazines_inherit_abstract_work_model(tmp_path) -> None:
+    engine = create_database_engine(f"sqlite:///{tmp_path / 'works.db'}")
+    Base.metadata.create_all(engine)
+
+    inspector = inspect(engine)
+    assert issubclass(Book, Opera)
+    assert issubclass(Magazine, Opera)
+    assert Opera.__abstract__
+    assert "Opera" not in inspector.get_table_names()
+
+    books_columns = {
+        column["name"]: column for column in inspector.get_columns("Libri")
+    }
+    magazine_columns = {
+        column["name"]: column for column in inspector.get_columns("Riviste")
+    }
+    for column_name in ("Id", "Titolo", "AnnoPubblicazione", "Lingua", "DataInserimento"):
+        assert column_name in books_columns
+        assert column_name in magazine_columns
+    assert books_columns["AnnoPubblicazione"]["nullable"] is False
+    assert magazine_columns["AnnoPubblicazione"]["nullable"] is True
+    engine.dispose()
 
 
 def test_argon2_password_hash_round_trip() -> None:
