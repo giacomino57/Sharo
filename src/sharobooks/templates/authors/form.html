@@ -1,0 +1,86 @@
+{% extends "shared/base.html" %}
+
+{% block content %}
+  <section class="card author-form-card">
+    <p class="eyebrow">Catalogo</p>
+    <h1>{{ "Modifica autore" if author else "Nuovo autore" }}</h1>
+    <form
+      action="{{ "/authors/" ~ author.id ~ "/edit" if author else "/authors" }}"
+      method="post"
+    >
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label for="first-name">Nome</label>
+      <input
+        id="first-name"
+        name="first_name"
+        type="text"
+        maxlength="200"
+        value="{{ author.first_name if author else '' }}"
+        required
+        autofocus
+      >
+      <label for="last-name">Cognome</label>
+      <input
+        id="last-name"
+        name="last_name"
+        type="text"
+        maxlength="200"
+        value="{{ author.last_name if author else '' }}"
+        required
+      >
+      <div class="form-grid">
+        <div>
+          <label for="birth-date">Data di nascita</label>
+          <input
+            id="birth-date"
+            name="birth_date"
+            type="date"
+            value="{{ author.birth_date.isoformat() if author and author.birth_date else '' }}"
+          >
+        </div>
+        <div>
+          <label for="birth-place">Luogo di nascita</label>
+          <input
+            id="birth-place"
+            name="birth_place"
+            type="text"
+            value="{{ author.birth_place if author and author.birth_place else '' }}"
+          >
+        </div>
+        <div>
+          <label for="death-date">Data di morte</label>
+          <input
+            id="death-date"
+            name="death_date"
+            type="date"
+            value="{{ author.death_date.isoformat() if author and author.death_date else '' }}"
+          >
+        </div>
+        <div>
+          <label for="death-place">Luogo di morte</label>
+          <input
+            id="death-place"
+            name="death_place"
+            type="text"
+            value="{{ author.death_place if author and author.death_place else '' }}"
+          >
+        </div>
+      </div>
+      <label for="nationality">Nazionalità</label>
+      <input
+        id="nationality"
+        name="nationality"
+        type="text"
+        value="{{ author.nationality if author and author.nationality else '' }}"
+      >
+      <label for="biography">Biografia</label>
+      <textarea id="biography" name="biography" rows="6">{{ author.biography if author and author.biography else '' }}</textarea>
+      <div class="form-actions">
+        <button class="primary-button" type="submit">
+          {{ "Salva modifiche" if author else "Crea autore" }}
+        </button>
+        <a class="link-button" href="/authors">Annulla</a>
+      </div>
+    </form>
+  </section>
+{% endblock %}

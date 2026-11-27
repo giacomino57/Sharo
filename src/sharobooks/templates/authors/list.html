@@ -1,0 +1,80 @@
+{% extends "shared/base.html" %}
+
+{% block content %}
+  <section class="page-heading">
+    <div>
+      <p class="eyebrow">Catalogo</p>
+      <h1>Autori</h1>
+    </div>
+    <a class="primary-button action-link" href="/authors/new">Aggiungi autore</a>
+  </section>
+
+  <form class="search-form" action="/authors" method="get" role="search">
+    <label class="visually-hidden" for="author-search">Cerca per nome o cognome</label>
+    <input
+      id="author-search"
+      name="q"
+      type="search"
+      value="{{ search_term }}"
+      placeholder="Cerca per nome o cognome"
+    >
+    <button class="primary-button search-button" type="submit">Cerca</button>
+    {% if search_term %}
+      <a class="link-button" href="/authors">Azzera</a>
+    {% endif %}
+  </form>
+
+  {% if authors %}
+    <div class="card table-card">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Autore</th>
+            <th scope="col">Nazionalità</th>
+            <th scope="col">Luogo di nascita</th>
+            <th scope="col">Data di nascita</th>
+            <th scope="col">Luogo di morte</th>
+            <th scope="col">Data di morte</th>
+            <th scope="col">Azioni</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for author in authors %}
+            <tr>
+              <td>{{ author.first_name }} {{ author.last_name }}</td>
+              <td>{{ author.nationality or "—" }}</td>
+              <td>{{ author.birth_place or "—" }}</td>
+              <td>{{ author.birth_date.strftime("%d/%m/%Y") if author.birth_date else "—" }}</td>
+              <td>{{ author.death_place or "—" }}</td>
+              <td>
+                {{ author.death_date.strftime("%d/%m/%Y") if author.death_date else "—" }}
+              </td>
+              <td>
+                <div class="table-actions">
+                  <a class="link-button" href="/authors/{{ author.id }}/edit">Modifica</a>
+                  <form
+                    action="/authors/{{ author.id }}/delete"
+                    method="post"
+                    onsubmit="return confirm('Confermi l’eliminazione di questo autore?');"
+                  >
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <button class="link-button danger-link" type="submit">Elimina</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <section class="card empty-state">
+      {% if search_term %}
+        <p>Nessun autore trovato per “{{ search_term }}”.</p>
+      {% else %}
+        <p>Non ci sono ancora autori nel catalogo.</p>
+        <a href="/authors/new">Aggiungi il primo autore</a>
+      {% endif %}
+    </section>
+  {% endif %}
+{% endblock %}

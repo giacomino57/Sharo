@@ -1,0 +1,17 @@
+{% extends "shared/base.html" %}
+
+{% block content %}
+  <section class="card login-card">
+    <p class="eyebrow">Area riservata</p>
+    <h1>Accedi alla biblioteca</h1>
+    <form action="/login" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="username" required autofocus>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button class="primary-button" type="submit">Accedi</button>
+    </form>
+    <p>Non hai un account? <a href="/register">Registrati</a></p>
+  </section>
+{% endblock %}

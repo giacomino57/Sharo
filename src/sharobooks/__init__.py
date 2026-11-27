@@ -1,0 +1,2 @@
+"""SharoBooks web application."""
+

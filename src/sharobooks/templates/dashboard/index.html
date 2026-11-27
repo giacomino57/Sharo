@@ -1,0 +1,24 @@
+{% extends "shared/base.html" %}
+
+{% block content %}
+  <section class="welcome">
+    <p class="eyebrow">Biblioteca</p>
+    <h1>Benvenuto</h1>
+    <p>Accesso effettuato come <strong>{{ user.email }}</strong>.</p>
+    <a class="link-button" href="/authors">Gestisci autori</a>
+  </section>
+  <section class="stats" aria-label="Riepilogo catalogo">
+    <article class="card stat">
+      <span class="stat-number">{{ counts.books }}</span>
+      <span class="stat-label">Libri</span>
+    </article>
+    <article class="card stat">
+      <span class="stat-number">{{ counts.authors }}</span>
+      <span class="stat-label">Autori</span>
+    </article>
+    <article class="card stat">
+      <span class="stat-number">{{ counts.magazines }}</span>
+      <span class="stat-label">Riviste</span>
+    </article>
+  </section>
+{% endblock %}

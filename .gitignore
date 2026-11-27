@@ -1,0 +1,14 @@
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.egg-info/
+
+# Local database and SQLite journal files
+sharobooks.db
+sharobooks.db-*
+
+# Build artifacts
+build/
+dist/

@@ -1,0 +1,33 @@
+{% extends "shared/base.html" %}
+
+{% block content %}
+  <section class="card login-card">
+    <p class="eyebrow">Nuovo account</p>
+    <h1>Registrati alla biblioteca</h1>
+    <form action="/register" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required autofocus>
+      <label for="password">Password</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        autocomplete="new-password"
+        minlength="12"
+        required
+      >
+      <label for="password-confirmation">Ripeti la password</label>
+      <input
+        id="password-confirmation"
+        name="password_confirmation"
+        type="password"
+        autocomplete="new-password"
+        minlength="12"
+        required
+      >
+      <button class="primary-button" type="submit">Crea account</button>
+    </form>
+    <p>Hai già un account? <a href="/login">Accedi</a></p>
+  </section>
+{% endblock %}
